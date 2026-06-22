@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面談誘導トーク練習 ― 一言目から次の一手</title>
+<style>
+:root{
+  --paper:#f4f2ec; --card:#fbfaf6; --ink:#23211c; --sub:#5f5b52; --faint:#9a958a;
+  --line:#d9d5cb; --line-mid:#c4bfb2;
+  --active:#1f4b8f; --active-bg:#e8eef8; --active-line:#cdd9ed;
+  --warm:#a8541d; --warm-bg:#f6ebe0;
+  --good:#2f6b3f; --good-bg:#e8f1ea; --good-line:#bcd6c4;
+  --bad:#9a3526;  --bad-bg:#f6e7e3;  --bad-line:#e3c4bc;
+  --r:10px; --r-sm:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hiragino Sans','Yu Gothic UI',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(244,242,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:13px 22px}
+.hdr-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hdr h1{font-size:14.5px;font-weight:700;letter-spacing:.01em}
+.hdr .lead{font-size:11px;color:var(--sub);font-weight:500;margin-top:1px}
+.hdr .right{display:flex;align-items:center;gap:12px}
+.tolist{font-size:11px;font-weight:700;color:var(--active);background:var(--active-bg);border:1px solid var(--active-line);padding:5px 12px;border-radius:20px;cursor:pointer}
+.tolist:hover{background:#dde7f6}
+.progress{display:flex;align-items:center;gap:9px}
+.pbar{width:110px;height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--active);width:0;transition:width .3s ease}
+.pcount{font-size:11px;font-weight:700;color:var(--sub);white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:22px 22px 90px}
+.hero{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warm);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+.hero .k{font-size:10px;font-weight:800;letter-spacing:.10em;color:var(--warm);text-transform:uppercase}
+.hero h2{font-size:17px;font-weight:700;margin:6px 0 8px}
+.hero p{font-size:12.5px;color:var(--sub);line-height:1.75}
+.hero p b{color:var(--ink)}
+.hero .traps{margin-top:10px;font-size:11.5px;color:var(--faint);line-height:1.75;background:#f1efe8;border-radius:var(--r-sm);padding:9px 12px}
+.hero .traps b{color:var(--warm)}
+.start-cta{display:flex;justify-content:center;margin:18px 0 6px}
+.btn-start{font-size:14.5px;font-weight:800;padding:13px 38px;border-radius:26px;border:1px solid var(--active);background:var(--active);color:#fff;cursor:pointer;transition:.15s;font-family:inherit;letter-spacing:.02em}
+.btn-start:hover{background:#1a3f78}
+.list-lead{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin:20px 2px 9px;text-align:center}
+.qlist{display:flex;flex-direction:column;gap:8px}
+.qitem{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 14px;cursor:pointer;transition:.14s;font-family:inherit}
+.qitem:hover{border-color:var(--active);background:#fff;box-shadow:0 2px 8px rgba(31,75,143,.07)}
+.qnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.qmeta{min-width:0}
+.qgenre{font-size:10.5px;font-weight:800;color:var(--warm)}
+.qline{font-size:12.5px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.sc-head{padding:14px 18px 13px;border-bottom:1px solid var(--line)}
+.sc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:800;letter-spacing:.05em;padding:3px 10px;border-radius:20px;background:var(--active-bg);color:var(--active);border:1px solid var(--active-line)}
+.tag.q{background:var(--warm-bg);color:var(--warm);border-color:#e7d3bf}
+.sc-stage{font-size:11px;color:var(--faint);margin-top:9px}
+.bubble{margin-top:7px;background:#f1efe8;border-left:3px solid var(--line-mid);border-radius:var(--r-sm);padding:11px 14px}
+.bubble .who{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-bottom:3px}
+.bubble .line{font-size:15px;font-weight:700;color:var(--ink);line-height:1.6}
+.ask-lead{font-size:12px;color:var(--sub);padding:13px 18px 4px;font-weight:600}
+.choices{padding:4px 14px 6px;display:flex;flex-direction:column;gap:9px}
+.choice{position:relative;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line-mid);border-radius:var(--r-sm);padding:12px 14px 12px 42px;font-size:13.5px;line-height:1.65;color:var(--ink);cursor:pointer;transition:border-color .14s, background .14s;font-family:inherit}
+.choice:hover{border-color:var(--active);background:#fff}
+.choice .badge{position:absolute;left:12px;top:11px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-mid);font-size:11px;font-weight:800;color:var(--sub);display:flex;align-items:center;justify-content:center;transition:.14s}
+.choice:hover .badge{border-color:var(--active);color:var(--active)}
+
+/* answer banner */
+.abanner{margin:14px 16px 0;border-radius:var(--r-sm);padding:12px 15px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.abanner.good{background:var(--active-bg);border:1px solid var(--active-line);color:var(--active)}
+.abanner.bad{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad)}
+.abanner .mk{width:24px;height:24px;border-radius:50%;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.abanner.good .mk{background:var(--active)}
+.abanner.bad .mk{background:var(--bad)}
+.abanner .ans{font-size:11.5px;font-weight:800;color:var(--ink);background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:20px;margin-left:auto}
+
+/* explanation rows (neutral) */
+.explain-lead{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin:16px 16px 7px}
+.explain{margin:0 16px;display:flex;flex-direction:column;gap:8px}
+.exp-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px}
+.exp-row .eh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.exp-row .el{width:19px;height:19px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;background:var(--faint);flex:none}
+.exp-row .el.g{background:var(--good)}
+.exp-row .el.b{background:var(--bad)}
+.exp-row .ev{font-size:11.5px;font-weight:800}
+.exp-row .ev.g{color:var(--good)}
+.exp-row .ev.b{color:var(--bad)}
+.exp-row .you{font-size:9.5px;font-weight:800;color:#fff;background:var(--ink);padding:2px 8px;border-radius:20px}
+.exp-row .ctext{font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.6;margin-bottom:4px}
+.exp-row .ew{font-size:12px;color:var(--sub);line-height:1.7}
+.aim{margin:14px 16px 0;font-size:12px;color:var(--sub);background:#f1efe8;border-left:2px solid var(--line-mid);border-radius:var(--r-sm);padding:9px 12px;line-height:1.7}
+.aim b{color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:16px 16px 6px}
+.nav .spacer{flex:1}
+.btn{font-size:13px;font-weight:700;padding:9px 20px;border-radius:22px;border:1px solid var(--active);background:var(--active);color:#fff;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:hover{background:#1a3f78}
+.btn.ghost{background:transparent;color:var(--active)}
+.btn.ghost:hover{background:var(--active-bg)}
+.result{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;text-align:center}
+.result .big{font-size:34px;font-weight:800;color:var(--active)}
+.result h2{font-size:16px;font-weight:700;margin:6px 0 4px}
+.result p{font-size:12.5px;color:var(--sub);max-width:520px;margin:0 auto 4px}
+.recap{margin:18px auto 0;max-width:600px;text-align:left}
+.recap h3{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--warm);text-transform:uppercase;margin-bottom:8px}
+.recap ul{list-style:none}
+.recap li{font-size:12px;color:var(--sub);padding:6px 0 6px 16px;position:relative;border-bottom:1px dashed var(--line);line-height:1.6}
+.recap li:last-child{border-bottom:none}
+.recap li::before{content:'—';position:absolute;left:0;color:var(--line-mid)}
+.recap li b{color:var(--ink)}
+.foot-note{margin-top:18px;font-size:11px;color:var(--faint);text-align:center;line-height:1.7}
+@media(max-width:520px){.pbar{width:80px}.abanner .ans{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-in">
+    <div>
+      <h1>面談誘導トーク練習</h1>
+      <div class="lead">きっかけは聴取済み。顧客の「一言目」への次の一手を選ぶ。</div>
+    </div>
+    <div class="right" id="hdrRight"></div>
+  </div>
+</div>
+<div class="wrap"><div id="app"></div></div>
+<script>
+const SCENARIOS = [
+{
+  genre:"成績不振・苦手科目",
+  stage:"きっかけを聞いたところ、保護者から返ってきた一言。",
+  line:"「英語だけがちょっと苦手みたいでー」",
+  aim:"“いつから”の事実を縦に掘ると、相手が自分の口で経緯を語り出す。そこを言い当てて「そうなんです」を取り、積み上げ教科は遡らないと戻りにくい、を本人に気づかせて面談へ。",
+  choices:[
+    { t:"「英語は積み重ねの科目なので、戻せば直りますよ。今まで塾の経験はありますか？」",
+      verdict:"bad", ng:"アドバイス＋横に広がる尋問",
+      why:"軽い断定アドバイスから、いきなり塾経験へ。話が横に逸れて尋問っぽくなり、英語の本音（いつから・なぜ）には近づかない。" },
+    { t:"「英語以外にも苦手な科目ってありますか？英語は今、何点くらいですか？」",
+      verdict:"bad", ng:"横に広がる尋問質問",
+      why:"質問ではあるが、横に広げる聞き方は尋問っぽくなる。事実は集まっても、相手の本音（言い当て）には近づかない。「質問なら正解」ではない典型。" },
+    { t:"「英語って、中学校の頃からずっと苦手な感じでしたか？それとも最近ですか？」",
+      verdict:"good",
+      why:"考え方（穴の位置を知りたい）は伏せ、“いつから”だけを縦に掘る一手。前からか最近かで経緯が見え、相手が自分の言葉で語り出す。これが「そうなんです」への入口。" },
+  ]
+},
+{
+  genre:"受験対策",
+  stage:"「受験があるので」と言われたが、学年も区分もまだ分からない。",
+  line:"「受験があるので、そろそろ本格的にと思って」",
+  aim:"区分（公立中3／中高一貫、一般／総合型）はここは直接聞いてよい。事実が固まるほど“残り期間でやる順番が合否を分ける”という面談の必然が立つ。",
+  choices:[
+    { t:"「受験ならまず過去問演習ですね。志望校の傾向を押さえて、頻出分野から固めていきましょう」",
+      verdict:"bad", ng:"アドバイスの入り口",
+      why:"志望校も現在地も聞く前に勉強法を渡している。中身を聞き切る前のアドバイスは外しやすく、面談の価値も先に食ってしまう。" },
+    { t:"「高校受験に向かう公立の中3生と、中高一貫の3年生で全然変わってくるんですが、どちらの感じですか？」",
+      verdict:"good",
+      why:"受験はまず区分を固めないと進まない。ここは直接聞いてよい領域。事実が揃うほど相手も自分の状況を客観視し始める。" },
+    { t:"「受験対策はこの時期からじゃないと厳しいですよね。まずは無料の体験授業や相談も受けてみてください」",
+      verdict:"bad", ng:"早すぎる着地",
+      why:"面談誘導は最終ゴールだが、まだ何も聞けていない段階で渡している。「そうなんです」を取る前の誘導は動機づけが弱く、順序が逆。一見よさげで引っかかりやすい一手。" },
+  ]
+},
+{
+  genre:"学習習慣形成",
+  stage:"「とにかく勉強しなくて」と、やや困り顔で語られた直後。",
+  line:"「もう全然勉強しなくて、ずっと遊んでばっかりで…」",
+  aim:"学習状況（誰が見ているか・本人の自覚）を聞いて“環境がよくない”と相手に認識させられればOK。「喧嘩になる」など相手の事情は、相手の口から出てから受ける。良い一手は複数ある。",
+  choices:[
+    { t:"「そうなんですね。ちなみに今は、どなたかが見られている感じですか？一人でやってる感じですか？」",
+      verdict:"good",
+      why:"環境（見る人がいるか）を事実で確認する一手。「私が言っても…」と保護者が当事者の疲れを語り出し、“環境がよくない”という気づきに繋がる。" },
+    { t:"「お母さんが見ようとすると、つい喧嘩になっちゃいますよね。お母さんも疲れちゃいますよね…」",
+      verdict:"bad", ng:"先回りの決めつけ",
+      why:"「喧嘩になる」は相手の口から出てから受けるもの。先にこちらが言うと決めつけになり、外れると一気に距離ができる。もう少し遠回りに質問して、相手に言わせるのが順。" },
+    { t:"「お勉強できてないんですねー。ちなみに、苦手な科目って何ですか？」",
+      verdict:"bad", ng:"横に広がる尋問質問",
+      why:"「勉強しない＝習慣・環境の話」なのに、苦手科目へ横に逸れている。事実は集まるが、“環境がよくない”という気づきからは遠ざかる尋問になっている。" },
+    { t:"「本人も『やらなきゃいけないのはわかってるけど』っていう自覚は、ある感じですか？」",
+      verdict:"good",
+      why:"本人の自覚を聞く一手。自覚あり＝環境さえ整えば動く、と切り分けられる。学習状況を聞いて“環境がよくない”と認識させられればOK。" },
+  ]
+},
+{
+  genre:"部活・習い事との両立",
+  stage:"「両方どうにかしたい」というニュアンスで語られた。",
+  line:"「部活も頑張ってるんですけど、両立がうまくいかなくて」",
+  aim:"「体力的か／時間が取れないか」はほぼどちらか。どちらで返ってきても当てはまるので、その後「だからスケジュール調整しやすい環境がいいんですよね」等で言い当て、共感を深めて面談へ。",
+  choices:[
+    { t:"「両立、難しいですよね。トライならお好きな時間で取れるのでご安心ください。学校のテストではどれくらい取れていますか？」",
+      verdict:"bad", ng:"自社押し＋横に広がる尋問",
+      why:"自社の強みを先に出したうえ、脈絡なくテストの点数へ。安心させる→尋問、と二重に外している。" },
+    { t:"「今そういうお問い合わせ、すごく多いんですよ。今の部活だと体力的にって感じです？それとも決まった時間を取るのが難しいとか？」",
+      verdict:"good",
+      why:"ほとんどがどちらかのケースなので、どちらで答えられても当たる。続けて「それでスケジュール調整しやすい環境がいいんですよね」「少ない時間でも頑張れる環境を探してたんですよね」と返せば、より深い共感＝言い当てになる。" },
+    { t:"「両立で悩む子って本当に多くて、放っておくと部活も成績も中途半端になりますよね。ちなみに大人数と少人数、どちらのイメージです？」",
+      verdict:"bad", ng:"気づきの先回り",
+      why:"相手に気づいてほしいこと（中途半端になる）を、自分から全部言ってしまっている。気づきは相手に起こさせるもの。最後の大人数/少人数も話が飛んでいる。" },
+  ]
+},
+{
+  genre:"英検・資格対策",
+  stage:"「英検の対策を」とだけ言われ、用途も時期も未確認。",
+  line:"「英検2級の対策をお願いしたくて」",
+  aim:"受験利用か英語力かで緊急度は真逆。用途と試験日を押さえると、相手自身が「じゃあ早めに動かないと」と逆算で気づく。",
+  choices:[
+    { t:"「2級ならうちのマンツーマンで十分狙えますよ。カリキュラムもオーダーメイドですし、事前の相談も無料でついてるのでご安心ください」",
+      verdict:"bad", ng:"自社の強みを小出し",
+      why:"状況を聞く前に、自社の強み・無料相談まで並べて安心させにいっている。面談で伝える内容を電話で先出ししてしまう前のめり。" },
+    { t:"「今は何級をお持ちですか？／受験は学校ですか、S-CBTですか？／英語は塾で対策されてました？」",
+      verdict:"bad", ng:"横に広がる尋問質問",
+      why:"事実を一気に並べて聞くと尋問になる。用途と逆算という“言い当て”に向かわず、相手は質問攻めに疲れる。" },
+    { t:"「何かの受験で使う予定ですか？／それとも英語力として、という感じです？／次に受けるのはいつ頃イメージされてます？」",
+      verdict:"good",
+      why:"用途と試験日という、逆算の起点を押さえる一手。同じ複数質問でも、用途→時期と縦に繋がっており、先が見えると相手が自分で「早めに動かないと」と気づく。" },
+  ]
+},
+{
+  genre:"総合型選抜対策",
+  stage:"「受けたい」というより、調べていて見つけた、という温度感。",
+  line:"「総合型選抜で調べたら、1番上に出てきてー」",
+  aim:"「調べたら出てきて」というまだ踏み切っていない温度感を読むのが先。決めているか／一般も並行かを確認しつつ、“第三者の添削が要る”を気づかせて面談へ。",
+  choices:[
+    { t:"「総合型選抜の対策ですねー！内申点はいくつですか？」",
+      verdict:"bad", ng:"温度感の読み違い＋意味の薄い質問",
+      why:"「調べたら出てきて」程度の、まだ踏み切っていない温度感なのに“対策する前提”で受けている。さらに内申点は総合型では関係が薄く、相手の温度も論点も外している。" },
+    { t:"「もともと総合型でと決めていた感じですか？それとも、一般も並行して考えてらっしゃいます？」",
+      verdict:"good",
+      why:"まだ調べている段階の温度を読み、決めているのか／一般と並行かを確認する一手。方針が見えると面談で出す段取りが具体化する。" },
+    { t:"「総合型はうちが得意なんです。志望理由書から面接まで一人の先生が見られるので安心ですよ。部活は何ですか？」",
+      verdict:"bad", ng:"自社押し＋意味の薄い質問",
+      why:"状況を聞く前に“得意・安心”と自社を押し、さらに脈絡なく部活へ。強み出しも横質問も早い。" },
+  ]
+},
+{
+  genre:"転塾検討",
+  stage:"現塾への不満をきっかけに連絡してきた。",
+  line:"「今の個別に通ってるんですけど、なかなか成績が上がらなくて」",
+  aim:"何が合わなかったか（相性か、方針・環境か）を分解すると、相手が自分の言葉で不満を語り出す。そこから同じ失敗を避ける設計のために一度相談を、へ。",
+  choices:[
+    { t:"「今は週何回ですか？何年生からその塾です？費用はどのくらいかかってます？」",
+      verdict:"bad", ng:"横に広がる尋問質問",
+      why:"条件を並べて聞くだけの尋問。事実は集まるが、相手の不満の本音（言い当て）には近づかない。" },
+    { t:"「なるほど、苦手な科目はなんですか？」",
+      verdict:"bad", ng:"話が進まない質問",
+      why:"転塾＝“合っていない”という不満の話なのに、苦手科目へ。深まりも広がりもせず、原因の手がかりにならない質問。" },
+    { t:"「そうだったんですね。今の塾は一対一ですか？／合わないのは先生との相性ですか？それとも方針や環境の面ですか？」",
+      verdict:"good",
+      why:"不満を“相性か方針・環境か”に分解する一手。原因が言語化されると「そうなんです」が出て、差別化を語る面談の土台ができる。" },
+  ]
+},
+{
+  genre:"夏季講習（短期）",
+  stage:"夏をきっかけに環境を探し始めた、と語られた。",
+  line:"「夏休みもあるし、そろそろ塾をと思って探してます」",
+  aim:"まだ「夏の環境を探している」としか言っていない。まずは夏で様子見か継続かを確認し、勝手に先へ進めない。意向が固まって初めて、求める形（個別かどうか）を言い当てられる。",
+  choices:[
+    { t:"「この時期お問い合わせ多いのですが、探しているのは“ひとまず夏で様子見”というご希望ですかね？」",
+      verdict:"good",
+      why:"相手が言ったところまでに沿って、夏で様子見か／継続かの意向だけを確認する一手。ここを固めてから次へ進める。勝手に話を進めない順序になっている。" },
+    { t:"「夏だけでも全然大丈夫ですよ。うちは短期でもオーダーメイドで組めるので、無駄なく進められます」",
+      verdict:"bad", ng:"ヒアリングが一段飛んでいる",
+      why:"まだ「夏の環境を探している」としか聞けていないのに、“うちで受ける前提”で話を進めてしまっている。「夏だけOK」は伝えたい情報だが、トライでやる前提に聞こえる言い方は避け、面談で伝える。" },
+    { t:"「夏に何もしないと、9月以降ぐっと差がついちゃいますよね。学校のテストはどんな感じですか？」",
+      verdict:"bad", ng:"気づきの先回り",
+      why:"差がつく＝相手に気づかせたいことを、自分から言ってしまっている。後ろに質問を足しても、煽ってから横に逸れる形で、相手は身構える。" },
+    { t:"「夏期講習ですね。苦手な科目はありますか？」",
+      verdict:"bad", ng:"決めつけ（夏期講習前提）＋横質問",
+      why:"相手は「夏に塾を探している」と言っただけで、夏期講習とは言っていない。始める前提で受け、さらに苦手科目へ逸れている。" },
+  ]
+},
+{
+  genre:"特殊ニーズ（発達特性）",
+  stage:"診断のある子で、過去に複数の塾で断られた経験を持つ様子。",
+  line:"「発達障害があって…前に何件か塾に断られてしまって」",
+  aim:"学力より“受け入れてもらえるか”が最優先。まず静かに受け止め、合うかは会って確かめる、で面談へ。",
+  choices:[
+    { t:"「特性のあるお子さんは、課題を細かく分けて、できたら褒める、を繰り返すと伸びますよ。ちなみに苦手科目は何ですか？」",
+      verdict:"bad", ng:"アドバイスの入り口＋横質問",
+      why:"相手が一番欲しいのは“受け入れの安心”。手法を講義し、さらに苦手科目へ横に逸れている。本人を見ずに一般論で語られた、と感じさせてしまう。" },
+    { t:"「そうだったんですね。これまで、どんな塾を試されてきた感じでしたか？」",
+      verdict:"good",
+      why:"否定せず受け止め、事実だけを穏やかに尋ねる一手。最初のトーンで“ここは受け入れてくれそう”と感じてもらえれば、会って確かめる＝面談へ繋がる。" },
+    { t:"「うちは特性のあるお子さんも多く見ているので大丈夫ですよ。マンツーマンですのでお子さんに合わせた内容でカリキュラムを組みます。体験授業もあるので使ってみてください」",
+      verdict:"bad", ng:"面談価値の先出し",
+      why:"カリキュラムや体験という“面談で伝える価値”を、まだ受け止め・事実確認の前に先出ししている。今はそのフェーズではない。まず断られ経験を静かに受け、安心を示すのが先。" },
+    { t:"「診断結果はどういった感じですか？」",
+      verdict:"bad", ng:"立ち入りすぎ（失礼になりうる）",
+      why:"受け止めの前に診断結果へ踏み込むのは、初対面ではいきなりで失礼になりかねない。さらに特性に応じた“アドバイス”に走る入口にもなる。今はまず安心を示す場面。" },
+  ]
+},
+{
+  genre:"特殊ニーズ（不登校）",
+  stage:"不登校をきっかけに、漠然とした不安で連絡してきた中3。",
+  line:"「不登校でー、何かあるかな、と思って」",
+  aim:"いつから・本人の状態を静かに聞くと、“親だけでは支えきれない＝外部のサポートが要る”を相手が自分で語り出す。そこから会って確かめる、へ。",
+  choices:[
+    { t:"「それならオンラインでも対応できますし、ご自宅へ先生を派遣もできるのでご安心を」",
+      verdict:"bad", ng:"自社の強みを小出し",
+      why:"状況を聞く前に手段（オンライン・派遣）を並べて安心させにいっている。手段の話は面談で。" },
+    { t:"「ブランクが空くと取り戻すのが大変になりますし、お母様もご心配ですよね…」",
+      verdict:"bad", ng:"気づきの先回り",
+      why:"「心配」とこちらから不安を出している。事実を聞かずの感情語は押し付けになる。気づきは相手に起こさせる。" },
+    { t:"「いつ頃から、どんな感じで行けなくなった感じですか？／勉強自体は、本人は嫌いではない感じですか？」",
+      verdict:"good",
+      why:"時期と本人の状態を静かに聞く一手。語るうちに「親だけでは支えきれなくて」と相手が外部サポートの必要性を自分で口にし始める。" },
+    { t:"「受験が始まるので今から対策、って感じですね。志望校は決まっていますか？」",
+      verdict:"bad", ng:"温度感の読み違い（決めつけ）",
+      why:"「何かあるかな」という段階なのに、受験対策前提で話を進めている。今は受験どころではない可能性が高く、相手の状況を読めていない。" },
+  ]
+},
+{
+  genre:"受験対策（中3・直前）",
+  stage:"夏の三者面談で現実を突きつけられ、焦って連絡してきた。",
+  line:"「中3で、夏の面談でこのままじゃ厳しいと言われてしまって…」",
+  aim:"「何から手をつければ」という焦りを言い当てる。「そうなんです」が出たら、残り期間は順番が全て＝その設計のために会う、へ。",
+  choices:[
+    { t:"「そう言われちゃうと、正直“何から手をつければ”って感じになっちゃいますよね。お勉強の時間自体は、取れている感じですか？」",
+      verdict:"good",
+      why:"面談直後の焦りを言い当てつつ、原因（そもそも時間が取れていないのか）を相手に悟らせる質問へ繋ぐ。図星なら「そうなんです」が出る。" },
+    { t:"「内申はいくつですか？模試の偏差値は？併願校はもう決まってます？」",
+      verdict:"bad", ng:"横に広がる尋問質問",
+      why:"数字を一気に並べて聞く尋問。焦っている相手を質問攻めにすると、気持ちが置いてけぼりになる。" },
+    { t:"「残り期間ならうちの逆算カリキュラムがハマりますよ。短期で伸ばした実績も多いので。ちなみに、何の科目ですか？」",
+      verdict:"bad", ng:"自社押し＋原因を飛ばして科目へ",
+      why:"自社の強みを押したうえ、何がダメかも分からないのに科目へ。原因を悟らせる前に科目に走っている。" },
+  ]
+},
+{
+  genre:"苦手科目だけ（高校生）",
+  stage:"全体ではなく数学だけ、というニーズで連絡してきた。",
+  line:"「数学が苦手で、数学だけで考えてますがー…」",
+  aim:"1科目希望は、まず塾の有無（切り替えか併用か）を押さえると提案が定まる。本人が切り替え・併用を気にしている可能性もある。",
+  choices:[
+    { t:"「数学は分野が独立してるので、つまずいてる単元だけ戻ればわりと早く戻りますよ」",
+      verdict:"bad", ng:"アドバイスの入り口",
+      why:"現状を聞く前に対策法を渡している。露骨ではないが、電話で“解決”すると会う理由が薄れる。" },
+    { t:"「数学だけピンポイントで、って感じですね。今、塾は通われていますか？」",
+      verdict:"good",
+      why:"1科目希望なら、今塾に通っているか＝切り替えか併用かを確認すべき場面。塾の有無で提案が変わり、相手が気にしている点にも触れられる。" },
+    { t:"「1科目だけでも全然大丈夫ですよ。うちは必要な科目だけオーダーメイドで取れるので。ちなみに部活は何されてますか？」",
+      verdict:"bad", ng:"自社押し＋意味のない質問",
+      why:"「1科目OK」は面談で伝える安心材料。状況を聞く前に強みを出し、さらに脈絡なく部活へ逸れている。" },
+  ]
+},
+{
+  genre:"中学受験を検討",
+  stage:"塾と、中学受験対策を、なんとなく調べ始めた段階。",
+  line:"「塾もそろそろかなーっていうのと、中学受験の対策してる子もいるので、調べておこうかなーと思っててー」",
+  aim:"「調べておこうかな」という温度を読むのが先。受験の決断ごと含めて“まず土台”が本音、と言い当てると相談の価値が立つ。",
+  choices:[
+    { t:"「受験させるか、ということ自体も含めて、まずはお子さんの土台・基礎をつけておきたい、って感じですかね？」",
+      verdict:"good",
+      why:"「調べておこうかな」の温度を読み、受験するか否かの決断ごと含めて土台づくりが目的、と言い当てる一手。図星なら「そうなんです」が出る。" },
+    { t:"「迷われてるなら、まず一度体験で判断材料にされるといいですよ。うちは中受も対応してます。志望校はどこですか？」",
+      verdict:"bad", ng:"早すぎる着地＋温度の読み違い",
+      why:"まだ「調べておこうかな」の段階なのに体験へ飛び、志望校が決まっている前提まで乗せている。温度を読めていない。" },
+    { t:"「受験するならもう始めないとですよね〜。ちなみに、算数と国語はどちらが苦手ですか？」",
+      verdict:"bad", ng:"気づきの先回り＋横質問",
+      why:"焦らせて結論を自分で言ったうえ、まだ受験すら決めていないのに苦手科目へ。気づきは相手に起こさせるもの。" },
+  ]
+},
+{
+  genre:"転塾（料金・成績）",
+  stage:"料金と成績への不満から、転塾を考えて連絡してきた。",
+  line:"「とりあえず、今の塾が高くて、成績も伸びないので、変えようと思ってて」",
+  aim:"「変えようと思って」はまだ情報集めの段階。料金というワードに怯まず、現状（集団か個別か等）を確認して、合わなかった原因に近づくのが先。",
+  choices:[
+    { t:"「そうなんですね、今通っているのは何の科目ですか？」",
+      verdict:"bad", ng:"話が進まない質問",
+      why:"不満は「高い・伸びない」なのに、通っている科目へ。原因の手がかりにならない横質問で、話が前に進まない。" },
+    { t:"「トライはオーダーメイドなので、今使っている教材も含めて対策できます。料金はお伝えできかねるのですが、決める必要は全くないので、料金を含め何パターンかお渡しして比較検討いただけます」",
+      verdict:"bad", ng:"早すぎる着地（料金に反応して先走り）",
+      why:"ヒアリングが浅いのに「料金」というワードに反応して、自社の強み＋比較検討の案内まで一気に話し始めている。まだ不満の中身を聞けていない。比較検討の伝え方は、言い当てて面談へ渡す手前で使うもの。" },
+    { t:"「そうだったんですね。まずはその観点でも、事前に情報集めということですね。ちなみに、以前の塾は集団でやるようなところです？それとも個別ですか？」",
+      verdict:"good",
+      why:"「変えようと思って」を“情報集め”と受け止め、現状（集団か個別か）を確認する一手。合わなかった原因に近づき、相手も状況を整理し始める。" },
+  ]
+},
+];
+
+const LETTERS = ['A','B','C','D','E'];
+const app = document.getElementById('app');
+const hdrRight = document.getElementById('hdrRight');
+let queue = [], qpos = 0, picks = [];
+
+function goodLetters(s){ return s.choices.map((c,i)=>c.verdict==='good'?LETTERS[i]:null).filter(Boolean); }
+
+function showStart(){
+  hdrRight.innerHTML='';
+  let items = SCENARIOS.map((s,i)=>
+    '<button class="qitem" data-i="'+i+'"><span class="qnum">'+(i+1)+'</span>'
+    + '<span class="qmeta"><span class="qgenre">'+s.genre+'</span>'
+    + '<span class="qline">'+s.line+'</span></span></button>').join('');
+  app.innerHTML =
+    '<div class="hero"><div class="k">この練習について</div>'
+    + '<h2>顧客の本音を「言い当てて」、面談へ渡す練習</h2>'
+    + '<p>ISの仕事は<b>面談への誘導</b>。入会を決めさせる場でも、勉強法を教える場でもありません。やることは、顧客自身も言語化できていない本音を<b>こちらが言い当てて「そうなんです」を引き出す</b>こと。言い当てたら掘るのをやめ、<b>学習相談・体験授業の案内へ渡します</b>。</p>'
+    + '<div class="traps">外しやすいのは → <b>自社の強みを小出し</b>／<b>横に広がる尋問質問</b>／<b>気づきの先回り</b>／<b>アドバイスの入り口</b>／<b>早すぎる着地</b>／<b>相手の温度感の読み違い</b>。質問なら正解、とは限りません。</div></div>'
+    + '<div class="start-cta"><button class="btn-start" id="startAll">スタート（全'+SCENARIOS.length+'問）</button></div>'
+    + '<div class="list-lead">― 1問ずつ選んで練習 ―</div>'
+    + '<div class="qlist">'+items+'</div>';
+  document.getElementById('startAll').addEventListener('click', startAll);
+  app.querySelectorAll('.qitem').forEach(b=>b.addEventListener('click', ()=>startSingle(parseInt(b.dataset.i,10))));
+  window.scrollTo(0,0);
+}
+function startAll(){ queue=SCENARIOS.map((_,i)=>i); qpos=0; picks=[]; renderQuiz(); }
+function startSingle(i){ queue=[i]; qpos=0; picks=[]; renderQuiz(); }
+
+function renderQuiz(){
+  const sIdx=queue[qpos], s=SCENARIOS[sIdx], picked=picks[qpos], answered=picked!==undefined;
+  hdrRight.innerHTML =
+    '<button class="tolist" id="toList">一覧へ</button>'
+    + '<div class="progress"><div class="pbar"><i style="width:'+((answered?qpos+1:qpos)/queue.length*100)+'%"></i></div>'
+    + '<div class="pcount">'+(qpos+1)+' / '+queue.length+'</div></div>';
+
+  let body='';
+  if(!answered){
+    body = '<div class="ask-lead">この一言目に対する、あなたの次の一手は？</div><div class="choices">'
+      + s.choices.map((c,ci)=>'<button class="choice" data-ci="'+ci+'"><span class="badge">'+LETTERS[ci]+'</span>'+c.t+'</button>').join('')
+      + '</div>';
+  } else {
+    const c=s.choices[picked], good=c.verdict==='good', gl=goodLetters(s);
+    const ansLabel = gl.length>1 ? gl.join('・')+'（いずれも可）' : gl.join('');
+    body += '<div class="abanner '+(good?'good':'bad')+'">'
+      + '<span class="mk">'+(good?'○':'×')+'</span>'
+      + '<span>あなたの選択は '+LETTERS[picked]+' です（'+(good?'正解':'不正解')+'）</span>'
+      + '<span class="ans">正解：'+ansLabel+'</span></div>';
+    body += '<div class="explain-lead">各選択肢の解説</div><div class="explain">'
+      + s.choices.map((c2,ci)=>{
+          const g2=c2.verdict==='good';
+          const you = ci===picked ? '<span class="you">あなたの選択</span>' : '';
+          const vlabel = g2 ? '正解（良い一手）' : 'NG：'+c2.ng;
+          return '<div class="exp-row"><div class="eh"><span class="el '+(g2?'g':'b')+'">'+LETTERS[ci]+'</span>'
+            + '<span class="ev '+(g2?'g':'b')+'">'+vlabel+'</span>'+you+'</div>'
+            + '<div class="ctext">'+c2.t+'</div><div class="ew">'+c2.why+'</div></div>';
+        }).join('')
+      + '</div>';
+    body += '<div class="aim"><b>この場面の狙い：</b>'+s.aim+'</div>';
+  }
+
+  const isLast = qpos===queue.length-1;
+  let nav='';
+  if(answered){
+    nav='<div class="nav">'
+      + (qpos>0?'<button class="btn ghost" id="prevBtn">前へ</button>':'<span></span>')
+      + '<span class="spacer"></span>'
+      + '<button class="btn" id="nextBtn">'+(isLast?(queue.length>1?'結果を見る':'一覧に戻る'):'次のシチュエーションへ')+'</button></div>';
+  } else if(qpos>0){
+    nav='<div class="nav"><button class="btn ghost" id="prevBtn">前へ</button><span class="spacer"></span></div>';
+  }
+
+  app.innerHTML =
+    '<div class="scene"><div class="sc-head"><div class="sc-meta">'
+    + '<span class="tag q">きっかけ：'+s.genre+'</span><span class="tag">第 '+(sIdx+1)+' 問</span></div>'
+    + '<div class="sc-stage">'+s.stage+'</div>'
+    + '<div class="bubble"><div class="who">顧客の一言目</div><div class="line">'+s.line+'</div></div></div>'
+    + body + nav + '</div>';
+
+  document.getElementById('toList').addEventListener('click', showStart);
+  if(!answered){ app.querySelectorAll('.choice').forEach(b=>b.addEventListener('click', ()=>pick(parseInt(b.dataset.ci,10)))); }
+  const nb=document.getElementById('nextBtn'); if(nb) nb.addEventListener('click', goNext);
+  const pb=document.getElementById('prevBtn'); if(pb) pb.addEventListener('click', goPrev);
+  window.scrollTo(0,0);
+}
+function pick(ci){ if(picks[qpos]!==undefined) return; picks[qpos]=ci; renderQuiz(); }
+function goNext(){ if(qpos<queue.length-1){ qpos++; renderQuiz(); } else { queue.length>1?showResult():showStart(); } }
+function goPrev(){ if(qpos>0){ qpos--; renderQuiz(); } }
+
+function showResult(){
+  hdrRight.innerHTML='';
+  let correct=0;
+  queue.forEach((sIdx,p)=>{ const c=SCENARIOS[sIdx].choices[picks[p]]; if(c&&c.verdict==='good') correct++; });
+  const total=queue.length, pct=Math.round(correct/total*100);
+  let msg;
+  if(pct===100) msg='全問、面談誘導の作法どおり。事実で掘る・言い当てる・渡す、が安定しています。';
+  else if(pct>=70) msg='土台はできています。外したのは「自社の強みの小出し／横に広がる尋問／気づきの先回り／温度感の読み違い」のどれか。聞き切るまで、強みも答えも我慢する練習を。';
+  else msg='“電話で安心させよう・解決させよう”とするクセが出ています。ISの仕事は面談誘導。強みは会ってから、気づきは相手に起こさせる、を繰り返し練習しましょう。';
+  let wrong = queue.map((sIdx,p)=>{ const s=SCENARIOS[sIdx], c=s.choices[picks[p]];
+    return (c&&c.verdict==='bad') ? '<li><b>'+s.genre+'</b>：'+c.ng+'になっていました。狙いは「'+s.aim.split('。')[0]+'」。</li>' : ''; }).filter(Boolean).join('');
+  let recap = wrong
+    ? '<div class="recap"><h3>振り返り（外した場面）</h3><ul>'+wrong+'</ul></div>'
+    : '<div class="recap"><h3>共通の作法</h3><ul>'
+      +'<li>強みも答えも、<b>聞き切るまで出さない</b>。自社の話は面談で。</li>'
+      +'<li>質問は<b>縦に掘る</b>。横に広げると尋問になる。</li>'
+      +'<li>相手の<b>温度感を読む</b>。決めた前提で話を進めない。</li>'
+      +'<li>「そうなんです」が出たら<b>掘るのをやめて着地</b>＝面談へ渡す。</li></ul></div>';
+  app.innerHTML =
+    '<div class="result"><div class="big">'+correct+' / '+total+'</div>'
+    +'<h2>正答率 '+pct+'%</h2><p>'+msg+'</p>'+recap
+    +'<div class="nav" style="justify-content:center;margin-top:20px">'
+    +'<button class="btn ghost" id="retry">もう一度（全問）</button>'
+    +'<button class="btn" id="back">スタートへ</button></div>'
+    +'<div class="foot-note">※ 判定基準は「奥成ヒアリング例」「ヒアリング分岐MAP」の作法に準拠。</div></div>';
+  document.getElementById('retry').addEventListener('click', startAll);
+  document.getElementById('back').addEventListener('click', showStart);
+  window.scrollTo(0,0);
+}
+showStart();
+</script>
+</body>
+</html>
