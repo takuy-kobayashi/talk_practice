@@ -69,6 +69,8 @@ body{font-family:'Hiragino Sans','Yu Gothic UI',-apple-system,BlinkMacSystemFont
 .abanner .mk{width:24px;height:24px;border-radius:50%;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
 .abanner.good .mk{background:var(--active)}
 .abanner.bad .mk{background:var(--bad)}
+.abanner.soso{background:var(--warm-bg);border:1px solid #e7d3bf;color:var(--warm)}
+.abanner.soso .mk{background:var(--warm)}
 .abanner .ans{font-size:11.5px;font-weight:800;color:var(--ink);background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:20px;margin-left:auto}
 
 /* explanation rows (neutral) */
@@ -79,9 +81,11 @@ body{font-family:'Hiragino Sans','Yu Gothic UI',-apple-system,BlinkMacSystemFont
 .exp-row .el{width:19px;height:19px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;background:var(--faint);flex:none}
 .exp-row .el.g{background:var(--good)}
 .exp-row .el.b{background:var(--bad)}
+.exp-row .el.s{background:var(--warm)}
 .exp-row .ev{font-size:11.5px;font-weight:800}
 .exp-row .ev.g{color:var(--good)}
 .exp-row .ev.b{color:var(--bad)}
+.exp-row .ev.s{color:var(--warm)}
 .exp-row .you{font-size:9.5px;font-weight:800;color:#fff;background:var(--ink);padding:2px 8px;border-radius:20px}
 .exp-row .ctext{font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.6;margin-bottom:4px}
 .exp-row .ew{font-size:12px;color:var(--sub);line-height:1.7}
@@ -371,6 +375,125 @@ const SCENARIOS = [
       why:"「変えようと思って」を“情報集め”と受け止め、現状（集団か個別か）を確認する一手。合わなかった原因に近づき、相手も状況を整理し始める。" },
   ]
 },
+{
+  genre:"料金から入る",
+  stage:"料金を入り口に問い合わせてきた。状況はまだ何も聞けていない。",
+  line:"「料金が知りたくて。どれくらいかかるのかなーと思って」",
+  aim:"料金は電話で伝えないのが正解。ただし“お伝えできません”と突っぱねると反発を生む。共感はしても値段の話には乗らず、やわらかく元のヒアリングのフローに戻すのがコツ。",
+  choices:[
+    { t:"「料金は学年とコマ数で変わるので、ここではお伝えしかねます。一度無料のご相談があるので、そちらでお話を聞いてみてください」",
+      verdict:"bad", ng:"反発を生む断り方",
+      why:"料金を電話で伝えない判断自体は正しい。ただ“お伝えしかねます”と突っぱねると、相手は拒まれたと感じて反発しやすい。断るのではなく、共感しつつ本題に戻すのが正解。" },
+    { t:"「料金ですね！ちょうど良かったです。そちらのご案内も含めてなんですが、塾を探すうえで、お勉強面で何かきっかけだったりはありますか？」",
+      verdict:"good",
+      why:"「料金ですね！」と共感はしても、値段の話そのものには乗らない（納得しない）。「案内も含めて」と受けたうえで、きっかけ＝元のヒアリングのフローへ自然に戻している。" },
+    { t:"「料金も後ほどお伝えできたらと思いますが、その前に、お子さんの今の学習状況はどのような感じですか？」",
+      verdict:"soso", ng:"後回し感＋質問が雑",
+      why:"料金を一旦置いて状況へ戻す方向は悪くない。ただ「後ほど」と露骨に後回しにする言い方は引っかかりやすく、質問も大ぶりで相手が答えにくい。共感を挟んでやわらかく戻したい。" },
+  ]
+},
+{
+  genre:"保護者先行（本人未確認）",
+  stage:"親御さんは熱心だが、お子さん本人の話がまったく出てこない。",
+  line:"「このままだと不安で、早く何か始めさせたくて」",
+  aim:"親の温度は高いが本人の温度は未確認。「本人はどう感じてる？」を静かに聞くと“実はまだ本人と話せていない”が出てくることが多い。そこを責めず受けて面談へ。",
+  choices:[
+    { t:"「それは大変ですね。そうしたら、やっぱり個別の方で検討される感じになりますかね…」",
+      verdict:"bad", ng:"決めつけ（聞く前に個別へ誘導）",
+      why:"状況も本人の意向も聞く前に、こちらから“個別で”と手段を決めにいっている。相手が言っていない前提に乗る決めつけで、本音には近づかない。" },
+    { t:"「焦りますよね。ちなみにお子さん本人は、今の状況をどんなふうに感じてる感じですか？」",
+      verdict:"good",
+      why:"親の焦りを受けつつ、本人の温度を確認する一手。「実はまだ本人とちゃんと話せてなくて」が出れば、そこが核心。責めずに受けて面談へ繋げられる。" },
+    { t:"「お子さんのためを思えば、早い方が絶対いいですよ。差がついてからでは取り戻すのが大変なので」",
+      verdict:"bad", ng:"気づきの先回り",
+      why:"「差がつく」と不安をこちらから足している。親はすでに焦っており、煽りは逆効果。気づきは相手に言わせるもの。" },
+  ]
+},
+{
+  genre:"本人発の希望",
+  stage:"めずらしく本人から「塾に行きたい」と言い出した、と少し嬉しそう。",
+  line:"「本人が珍しく、塾行きたいって言い出してー」",
+  aim:"本人発の高温度。ただ“なぜ”行きたいかは未確認。テストの悔しさか、友達が行ってるからか、塾という環境に惹かれてかで設計が変わる。まず理由を縦に掘ってから面談へ。",
+  choices:[
+    { t:"「やる気のあるうちが勝負です！善は急げですね。伸ばしたい科目は何ですか？」",
+      verdict:"soso", ng:"理由を聞く前に科目へ",
+      why:"やる気に乗って質問に繋げてはいるが、本人が“なぜ”言い出したかが未確認のまま。塾という環境に行ってみたいだけ、という場合もあり、科目に飛ぶ前にそこを確かめたい。惜しい一手。" },
+    { t:"「珍しく本人から、いいですね。何かきっかけがあって言い出した感じですか？テストとか、お友達の話とか」",
+      verdict:"good",
+      why:"本人発の温度を活かし“なぜ今”を縦に掘る一手。直近の出来事（点数・周りの動き）が出ると本人の動機が言語化され、面談が組みやすくなる。" },
+    { t:"「本人が乗り気なら安心ですね。うちはマンツーマンなのでやる気をしっかり伸ばせますよ」",
+      verdict:"bad", ng:"自社の強みを小出し",
+      why:"状況を聞く前にマンツーマンの強みを出している。安心材料は面談で伝えるもの。今は本人の動機を聞く場面。" },
+  ]
+},
+{
+  genre:"親子関係（第三者に頼みたい）",
+  stage:"家庭で見ようとしてうまくいかず、第三者を求めて連絡してきた。",
+  line:"「私が教えようとすると、もう喧嘩になっちゃって…」",
+  aim:"相手が自分から「喧嘩になる」と言っている。だから受けてよい。第三者話法で“そういうご家庭は多い”と受け止め、お母様以外に見られる人を一つだけ聞いて面談へ。",
+  choices:[
+    { t:"「そうなんですね、お気持ちわかります。ちなみに、どの科目が苦手ですか？」",
+      verdict:"bad", ng:"意味のない質問",
+      why:"受け止めの言葉はあるが、そこから“苦手科目”へ。喧嘩＝親子関係・環境の話なのに、科目を聞いても手がかりにならず、話が前に進まない。" },
+    { t:"「そういうご家庭、本当に多いんですよ。親子だからこそ、ってところが大きいですよね（笑）。今お母様以外に、見てあげられる方はいる感じですか？」",
+      verdict:"good",
+      why:"「そういうご家庭は多い」と第三者話法で受けると、責められている感じがなく刺さりやすい。相手が口にした“喧嘩”を受け止めてから、環境（見る人がいるか）を一つだけ聞いている。" },
+    { t:"「喧嘩になるなら、声かけを“質問形”に変えるといいですよ。『どこまでできた？』みたいに聞くと角が立たないので」",
+      verdict:"bad", ng:"アドバイスの入り口",
+      why:"電話で声かけのコツを教え始めている。家庭で実践できてしまうと、第三者に頼む理由＝会う理由が薄れる。" },
+  ]
+},
+{
+  genre:"得意科目の急落",
+  stage:"ずっと得意だった科目が崩れた、というショックがにじむ。",
+  line:"「数学なんです。ずっと得意で来たので、今回はちょっと…」",
+  aim:"「得意だったのに」という言葉尻にショックが出ている。そこを言い当てると「そうなんです」が出やすい。崩れ方（急か、じわじわか）を縦に掘って面談へ。",
+  choices:[
+    { t:"「数学は積み上げなので、つまずいた単元まで戻れば大丈夫ですよ。何年生の内容からですか？」",
+      verdict:"bad", ng:"アドバイスの入り口",
+      why:"原因を聞く前に「戻れば大丈夫」と見立てを渡している。電話で解法を出すと、会って確かめる理由が薄れる。" },
+    { t:"「ずっと得意だったところが下がるとなると、つらいですよね。それは急にガクッとですか？じわじわ怪しくなってきた感じですか？」",
+      verdict:"good",
+      why:"「得意だったのに」のつらさを言い当ててから、崩れ方を縦に掘る一手。図星なら「そうなんです」が出て、原因の話に自然に入れる。" },
+    { t:"「ずっと得意だったところが下がるとなると、つらいですよね。他の科目は大丈夫ですか？英語や国語はどんな感じです？」",
+      verdict:"bad", ng:"横に広がる尋問質問（共感つき）",
+      why:"つらさへの共感は良いが、そのあと他科目へ横に広げており、結局は尋問。共感の枕があっても、横質問は核心（崩れ方・原因）から逸れてしまう。" },
+  ]
+},
+{
+  genre:"部活引退・切り替え",
+  stage:"部活を終えて、受験を意識し始めた段階。温度はまだ高くない。",
+  line:"「部活が引退したので、そろそろかなーと思って」",
+  aim:"「そろそろかなー」はまだ踏み切っていない温度。受験する前提で突っ走らず、まず本人が気持ちを切り替えられているかを確認するのが先。",
+  choices:[
+    { t:"「では受験まで逆算して、まず過去問から固めましょう。志望校はもう決まっていますか？」",
+      verdict:"bad", ng:"アドバイス＋決めつけ（温度の読み違い）",
+      why:"「そろそろかな」の段階で、受験対策前提・志望校確定前提に乗っている。温度を読まず先へ進めている。" },
+    { t:"「引退後は一気に差がつく時期ですよ。早く始めないと、まわりに出遅れちゃいます」",
+      verdict:"bad", ng:"気づきの先回り",
+      why:"「差がつく・出遅れる」と不安をこちらから煽っている。まだ温まっていない相手には逆効果。気づきは相手に起こさせるもの。" },
+    { t:"「部活お疲れさまでした。引退したばかりだと、本人もまだ気持ちの切り替えはこれから、って感じですか？」",
+      verdict:"good",
+      why:"「そろそろ」の温度を読み、本人が切り替えられているかを確認する一手。「まだ抜けきってなくて」が出れば、そこから動機づけの話に入れる。" },
+  ]
+},
+{
+  genre:"英検・複数回不合格",
+  stage:"何度か受けて、あと一歩で落ち続けている。",
+  line:"「英検、3回落ちてて。いつも50点くらい足りなくて…」",
+  aim:"毎回おしいところで落ちる＝勉強のやり方が変わっていない可能性。そこを“責めずに”言い当てると「そうなんです」が出る。やり方の中身（＝答え）は電話で出さず面談へ。",
+  choices:[
+    { t:"「ライティングの型を覚えるのが近道ですよ。型さえ入れれば、一気に点が上がります」",
+      verdict:"bad", ng:"アドバイスの入り口",
+      why:"弱点も聞かずに解法（型）を渡している。電話で“やり方”を出すと、会って一緒にやる理由が消える。" },
+    { t:"「おしいところで3回、しんどいですね…。失礼ですが、毎回だいたい同じ勉強の仕方で受けてこられた感じですか？」",
+      verdict:"good",
+      why:"「やり方が変わっていない」という本音を、責めずに言い当てる一手。図星なら「そうなんです」が出る。どう変えるかは出さず、面談へ渡せる。" },
+    { t:"「そうなんですね、それはつらい…。前回は何点で、どのセクションが弱いですか？」",
+      verdict:"bad", ng:"横に広がる尋問質問（共感つき）",
+      why:"「それはつらい」と受けても、そのあと点数やセクションを並べて聞けば尋問。共感の枕は付いても、本音（やり方が変わっていない）を当てに行く前の質問攻めになる。" },
+  ]
+},
 ];
 
 const LETTERS = ['A','B','C','D','E'];
@@ -414,19 +537,21 @@ function renderQuiz(){
       + s.choices.map((c,ci)=>'<button class="choice" data-ci="'+ci+'"><span class="badge">'+LETTERS[ci]+'</span>'+c.t+'</button>').join('')
       + '</div>';
   } else {
-    const c=s.choices[picked], good=c.verdict==='good', gl=goodLetters(s);
+    const c=s.choices[picked], gl=goodLetters(s);
+    const VMAP={good:{cls:'good',mk:'○',txt:'正解'},soso:{cls:'soso',mk:'△',txt:'惜しい'},bad:{cls:'bad',mk:'×',txt:'不正解'}};
+    const vi=VMAP[c.verdict];
     const ansLabel = gl.length>1 ? gl.join('・')+'（いずれも可）' : gl.join('');
-    body += '<div class="abanner '+(good?'good':'bad')+'">'
-      + '<span class="mk">'+(good?'○':'×')+'</span>'
-      + '<span>あなたの選択は '+LETTERS[picked]+' です（'+(good?'正解':'不正解')+'）</span>'
+    body += '<div class="abanner '+vi.cls+'">'
+      + '<span class="mk">'+vi.mk+'</span>'
+      + '<span>あなたの選択は '+LETTERS[picked]+' です（'+vi.txt+'）</span>'
       + '<span class="ans">正解：'+ansLabel+'</span></div>';
     body += '<div class="explain-lead">各選択肢の解説</div><div class="explain">'
       + s.choices.map((c2,ci)=>{
-          const g2=c2.verdict==='good';
+          const v2=c2.verdict, cl2=(v2==='good'?'g':v2==='soso'?'s':'b');
           const you = ci===picked ? '<span class="you">あなたの選択</span>' : '';
-          const vlabel = g2 ? '正解（良い一手）' : 'NG：'+c2.ng;
-          return '<div class="exp-row"><div class="eh"><span class="el '+(g2?'g':'b')+'">'+LETTERS[ci]+'</span>'
-            + '<span class="ev '+(g2?'g':'b')+'">'+vlabel+'</span>'+you+'</div>'
+          const vlabel = v2==='good' ? '正解（良い一手）' : (v2==='soso' ? '△：'+c2.ng : 'NG：'+c2.ng);
+          return '<div class="exp-row"><div class="eh"><span class="el '+cl2+'">'+LETTERS[ci]+'</span>'
+            + '<span class="ev '+cl2+'">'+vlabel+'</span>'+you+'</div>'
             + '<div class="ctext">'+c2.t+'</div><div class="ew">'+c2.why+'</div></div>';
         }).join('')
       + '</div>';
@@ -463,17 +588,20 @@ function goPrev(){ if(qpos>0){ qpos--; renderQuiz(); } }
 
 function showResult(){
   hdrRight.innerHTML='';
-  let correct=0;
-  queue.forEach((sIdx,p)=>{ const c=SCENARIOS[sIdx].choices[picks[p]]; if(c&&c.verdict==='good') correct++; });
+  let correct=0, soso=0;
+  queue.forEach((sIdx,p)=>{ const c=SCENARIOS[sIdx].choices[picks[p]]; if(c){ if(c.verdict==='good') correct++; else if(c.verdict==='soso') soso++; } });
   const total=queue.length, pct=Math.round(correct/total*100);
   let msg;
   if(pct===100) msg='全問、面談誘導の作法どおり。事実で掘る・言い当てる・渡す、が安定しています。';
   else if(pct>=70) msg='土台はできています。外したのは「自社の強みの小出し／横に広がる尋問／気づきの先回り／温度感の読み違い」のどれか。聞き切るまで、強みも答えも我慢する練習を。';
   else msg='“電話で安心させよう・解決させよう”とするクセが出ています。ISの仕事は面談誘導。強みは会ってから、気づきは相手に起こさせる、を繰り返し練習しましょう。';
   let wrong = queue.map((sIdx,p)=>{ const s=SCENARIOS[sIdx], c=s.choices[picks[p]];
-    return (c&&c.verdict==='bad') ? '<li><b>'+s.genre+'</b>：'+c.ng+'になっていました。狙いは「'+s.aim.split('。')[0]+'」。</li>' : ''; }).filter(Boolean).join('');
+    if(!c) return '';
+    if(c.verdict==='bad') return '<li><b>'+s.genre+'</b>：'+c.ng+'になっていました。狙いは「'+s.aim.split('。')[0]+'」。</li>';
+    if(c.verdict==='soso') return '<li><b>'+s.genre+'</b>：△ '+c.ng+'（方向は悪くないが最善ではない）。狙いは「'+s.aim.split('。')[0]+'」。</li>';
+    return ''; }).filter(Boolean).join('');
   let recap = wrong
-    ? '<div class="recap"><h3>振り返り（外した場面）</h3><ul>'+wrong+'</ul></div>'
+    ? '<div class="recap"><h3>振り返り（外した・惜しい場面）</h3><ul>'+wrong+'</ul></div>'
     : '<div class="recap"><h3>共通の作法</h3><ul>'
       +'<li>強みも答えも、<b>聞き切るまで出さない</b>。自社の話は面談で。</li>'
       +'<li>質問は<b>縦に掘る</b>。横に広げると尋問になる。</li>'
@@ -481,7 +609,7 @@ function showResult(){
       +'<li>「そうなんです」が出たら<b>掘るのをやめて着地</b>＝面談へ渡す。</li></ul></div>';
   app.innerHTML =
     '<div class="result"><div class="big">'+correct+' / '+total+'</div>'
-    +'<h2>正答率 '+pct+'%</h2><p>'+msg+'</p>'+recap
+    +'<h2>正答率 '+pct+'%'+(soso?'　<span style="color:var(--warm)">△ '+soso+'問</span>':'')+'</h2><p>'+msg+'</p>'+recap
     +'<div class="nav" style="justify-content:center;margin-top:20px">'
     +'<button class="btn ghost" id="retry">もう一度（全問）</button>'
     +'<button class="btn" id="back">スタートへ</button></div>'
